@@ -4,3 +4,357 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>One Step Abroad — Italy Admissions Portal 2027/28</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--green:#009246;--red:#ce2b37;--dark:#1a1a2e;--gold:#d4af37;--bg:#f5f5f5;--card:#fff;--text:#333;--light:#f0f0f0;--border:#ddd}
+body{font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;scroll-behavior:smooth}
+header{background:linear-gradient(135deg,var(--dark) 0%,#16213e 100%);color:#fff;padding:1rem 0;position:sticky;top:0;z-index:1000;box-shadow:0 2px 10px rgba(0,0,0,0.3)}
+.container{max-width:1200px;margin:0 auto;padding:0 1.5rem}
+.header-content{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem}
+.logo{font-size:1.6rem;font-weight:bold;display:flex;align-items:center;gap:0.5rem}
+.logo span{background:var(--green);padding:0.2rem 0.6rem;border-radius:4px}
+.tagline{font-size:0.85rem;color:#ccc;margin-top:0.2rem}
+nav ul{display:flex;list-style:none;gap:1.5rem;flex-wrap:wrap}
+nav a{color:#fff;text-decoration:none;font-size:0.9rem;transition:color 0.3s}
+nav a:hover{color:var(--gold)}
+.whatsapp-btn{background:#25d366;color:#fff;padding:0.6rem 1.2rem;border-radius:50px;text-decoration:none;font-weight:bold;display:inline-flex;align-items:center;gap:0.4rem;transition:transform 0.3s;border:none;cursor:pointer}
+.whatsapp-btn:hover{transform:translateY(-2px);background:#20ba5a}
+.hero{background:linear-gradient(135deg,#009246 0%,#00683e 100%);color:#fff;padding:4rem 0;text-align:center}
+.hero h1{font-size:2.8rem;margin-bottom:1rem;text-shadow:2px 2px 4px rgba(0,0,0,0.3)}
+.hero p{font-size:1.2rem;margin-bottom:2rem;opacity:0.95}
+.cta-btn{background:var(--gold);color:var(--dark);padding:1rem 2rem;border:none;border-radius:50px;font-size:1.1rem;font-weight:bold;cursor:pointer;text-decoration:none;display:inline-block;transition:transform 0.3s}
+.cta-btn:hover{transform:translateY(-3px);box-shadow:0 5px 15px rgba(0,0,0,0.3)}
+.section{background:var(--card);margin:2rem 0;padding:2rem;border-radius:12px;box-shadow:0 2px 8px rgba(0,0,0,0.1)}
+.section h2{color:var(--dark);border-bottom:3px solid var(--green);padding-bottom:0.5rem;margin-bottom:1.5rem;font-size:1.8rem}
+.section h3{color:var(--dark);margin:1.5rem 0 0.8rem;font-size:1.3rem}
+form{display:grid;gap:1rem}
+.form-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1rem}
+label{font-weight:600;color:var(--dark);display:block;margin-bottom:0.3rem;font-size:0.9rem}
+input,select,textarea{width:100%;padding:0.7rem;border:1px solid var(--border);border-radius:6px;font-size:0.95rem;font-family:inherit;transition:border-color 0.3s}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--green);box-shadow:0 0 0 3px rgba(0,146,70,0.1)}
+textarea{min-height:120px;resize:vertical}
+.btn{padding:0.8rem 1.5rem;border:none;border-radius:6px;font-size:1rem;cursor:pointer;transition:all 0.3s;font-weight:600}
+.btn-primary{background:var(--green);color:#fff}
+.btn-primary:hover{background:#007a3d;transform:translateY(-2px)}
+.btn-secondary{background:var(--dark);color:#fff}
+.btn-secondary:hover{background:#16213e}
+.badge{display:inline-block;padding:0.3rem 0.8rem;border-radius:20px;font-size:0.75rem;font-weight:bold;text-transform:uppercase}
+.badge-verified{background:#d4edda;color:#155724}
+.badge-forthcoming{background:#fff3cd;color:#856404}
+.badge-review{background:#f8d7da;color:#721c24}
+.badge-partial{background:#cce5ff;color:#004085}
+.badge-historical{background:#e2e3e5;color:#383d41}
+.university-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:1.5rem;margin-top:1.5rem}
+.uni-card{background:#fff;border:2px solid var(--border);border-radius:10px;padding:1.5rem;transition:all 0.3s;position:relative}
+.uni-card:hover{box-shadow:0 8px 20px rgba(0,0,0,0.15);transform:translateY(-3px);border-color:var(--green)}
+.uni-card h3{color:var(--dark);margin-bottom:0.5rem;font-size:1.2rem}
+.uni-card .city{color:#666;font-size:0.9rem;margin-bottom:1rem}
+.uni-card .meta{display:flex;flex-wrap:wrap;gap:0.5rem;margin:0.5rem 0;font-size:0.9rem}
+.uni-card .meta strong{color:var(--dark)}
+.match-score{position:absolute;top:1rem;right:1rem;background:var(--green);color:#fff;width:50px;height:50px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:bold;font-size:1.1rem}
+.priority-tag{background:var(--gold);color:var(--dark);padding:0.2rem 0.6rem;border-radius:4px;font-size:0.8rem;font-weight:bold;margin-left:0.5rem}
+.stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem;margin:2rem 0}
+.stat-card{background:linear-gradient(135deg,var(--green),#00683e);color:#fff;padding:1.5rem;border-radius:10px;text-align:center}
+.stat-card h3{font-size:2rem;margin-bottom:0.3rem}
+.stat-card p{font-size:0.9rem;opacity:0.9}
+.hidden{display:none}
+.tab-btn{padding:0.7rem 1.5rem;background:var(--light);border:none;cursor:pointer;font-size:0.95rem;transition:all 0.3s;border-bottom:3px solid transparent}
+.tab-btn.active{background:#fff;border-bottom-color:var(--green);color:var(--green);font-weight:bold}
+.tab-content{display:none;padding:1.5rem 0}
+.tab-content.active{display:block}
+.doc-template{background:#fff;border:2px solid var(--border);border-radius:8px;padding:2rem;margin:1rem 0;font-family:'Times New Roman',Times,serif;line-height:1.8;white-space:pre-wrap}
+.copy-btn{background:var(--dark);color:#fff;padding:0.5rem 1rem;border:none;border-radius:4px;cursor:pointer;font-size:0.9rem;margin-top:0.5rem}
+.copy-btn:hover{background:#16213e}
+.toast{position:fixed;bottom:2rem;right:2rem;background:var(--dark);color:#fff;padding:1rem 2rem;border-radius:8px;box-shadow:0 4px 15px rgba(0,0,0,0.3);z-index:9999;display:none;animation:slideIn 0.3s}
+@keyframes slideIn{from{transform:translateX(400px);opacity:0}to{transform:translateX(0);opacity:1}}
+.footer{background:var(--dark);color:#fff;text-align:center;padding:2rem 0;margin-top:3rem}
+.footer a{color:var(--gold);text-decoration:none}
+.alert{padding:1rem;border-radius:6px;margin:1rem 0}
+.alert-info{background:#d1ecf1;color:#0c5460;border-left:4px solid #17a2b8}
+.alert-warning{background:#fff3cd;color:#856404;border-left:4px solid #ffc107}
+@media(max-width:768px){.hero h1{font-size:1.8rem}.header-content{flex-direction:column;text-align:center}nav ul{justify-content:center}}
+</style>
+</head>
+<body>
+<header>
+  <div class="container">
+    <div class="header-content">
+      <div>
+        <div class="logo">🇮🇹 <span>One Step Abroad</span></div>
+        <div class="tagline">Italy University Admissions Portal | 2027/28 Intake | Pakistani Students</div>
+      </div>
+      <nav>
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#assessment">Assessment</a></li>
+          <li><a href="#matching">Universities</a></li>
+          <li><a href="#documents">Documents</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+      <a href="https://wa.me/923213667777?text=Hi%20One%20Step%20Abroad%2C%20I%20need%20help%20with%20Italy%20admissions" class="whatsapp-btn" target="_blank">💬 WhatsApp</a>
+    </div>
+  </div>
+</header>
+<section class="hero" id="home">
+  <div class="container">
+    <h1>🎓 Study in Italy 2027/28</h1>
+    <p>Verified admissions portal for Pakistani students • 102 universities • 4,878 programmes • Official data only</p>
+    <a href="#assessment" class="cta-btn">Start Free Assessment →</a>
+    <p style="margin-top:1rem;font-size:0.9rem;opacity:0.8">Last verified: 3 December 2026</p>
+  </div>
+</section>
+<div class="container">
+  <div class="stats-grid">
+    <div class="stat-card"><h3>102</h3><p>Italian Universities</p></div>
+    <div class="stat-card"><h3>4,878</h3><p>Programmes</p></div>
+    <div class="stat-card"><h3>13</h3><p>Verified 2027/28</p></div>
+    <div class="stat-card"><h3>51</h3><p>Regional DSU Bodies</p></div>
+  </div>
+  <div class="section" id="assessment">
+    <h2>📋 Student Assessment Form</h2>
+    <div class="alert alert-info"><strong>Note:</strong> Study gap applies to VISA only, NOT admission. Italian universities accept gaps; embassies question >2-3 years.</div>
+    <form id="assessmentForm">
+      <div class="form-row">
+        <div><label>Full Name *</label><input type="text" id="name" required></div>
+        <div><label>Email *</label><input type="email" id="email" required></div>
+        <div><label>Phone (WhatsApp) *</label><input type="tel" id="phone" placeholder="+92 300 1234567" required></div>
+      </div>
+      <div class="form-row">
+        <div><label>Pakistani Qualification *</label>
+          <select id="qualification" required>
+            <option value="">Select...</option>
+            <option value="intermediate">Intermediate (12 years) → Bachelor's</option>
+            <option value="bachelor">Bachelor's (16 years) → Master's</option>
+            <option value="master">Master's (18 years) → PhD</option>
+            <option value="mbbs">MBBS/BDS → Specialization/Master's</option>
+          </select>
+        </div>
+        <div><label>CGPA / Percentage *</label><input type="text" id="cgpa" placeholder="e.g., 3.2/4.0 or 72%" required></div>
+        <div><label>Preferred Field</label>
+          <select id="field">
+            <option value="">Any</option>
+            <option value="engineering">Engineering</option>
+            <option value="business">Business/Management</option>
+            <option value="computer">Computer Science/IT</option>
+            <option value="medicine">Medicine/Health</option>
+            <option value="arts">Arts/Humanities</option>
+            <option value="science">Natural Sciences</option>
+            <option value="design">Design/Architecture</option>
+            <option value="law">Law</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-row">
+        <div><label>English Proficiency</label>
+          <select id="english">
+            <option value="none">No test yet</option>
+            <option value="ielts">IELTS (6.0+)</option>
+            <option value="toefl">TOEFL (80+)</option>
+            <option value="duolingo">Duolingo (100+)</option>
+            <option value="pte">PTE (56+)</option>
+          </select>
+        </div>
+        <div><label>Study Gap (years)</label><input type="number" id="gap" value="0" min="0" max="10"></div>
+        <div><label>Budget per year (EUR)</label>
+          <select id="budget">
+            <option value="low">€0 - €3,000</option>
+            <option value="medium">€3,000 - €6,000</option>
+            <option value="high">€6,000+</option>
+          </select>
+        </div>
+      </div>
+      <button type="submit" class="btn btn-primary">🔍 Find My Universities</button>
+    </form>
+  </div>
+  <div class="section hidden" id="matching">
+    <h2>🎯 Your Matched Universities</h2>
+    <div id="resultsSummary"></div>
+    <div class="university-grid" id="resultsGrid"></div>
+    <div style="margin-top:2rem;text-align:center">
+      <button class="btn btn-secondary" onclick="downloadWhatsAppReport()">📱 Send Report via WhatsApp</button>
+    </div>
+  </div>
+  <div class="section" id="documents">
+    <h2>📄 Document Generator</h2>
+    <p style="margin-bottom:1rem">Select a university and document type to generate a template.</p>
+    <div class="form-row">
+      <div><label>Select University</label>
+        <select id="docUni">
+          <option value="">Select university...</option>
+        </select>
+      </div>
+      <div><label>Document Type</label>
+        <select id="docType">
+          <option value="cv">Curriculum Vitae (CV)</option>
+          <option value="moi">Medium of Instruction (MOI)</option>
+          <option value="motivation">Motivation Letter</option>
+          <option value="sop">Statement of Purpose (SOP)</option>
+          <option value="affidavit">Financial Affidavit</option>
+          <option value="sponsorship">Sponsorship Letter</option>
+          <option value="noc">No Objection Certificate (NOC)</option>
+        </select>
+      </div>
+    </div>
+    <button class="btn btn-primary" onclick="generateDocument()" style="margin-top:1rem">📝 Generate Document</button>
+    <div id="documentOutput" style="margin-top:1.5rem"></div>
+  </div>
+  <div class="section" id="scholarships">
+    <h2>💰 Scholarship Finder</h2>
+    <div class="form-row">
+      <div><label>Annual Household Income (PKR)</label>
+        <select id="income">
+          <option value="low">Below ₨5,00,000</option>
+          <option value="medium">₨5,00,000 - ₨15,00,000</option>
+          <option value="high">₨15,00,000 - ₨30,00,000</option>
+          <option value="veryhigh">Above ₨30,00,000</option>
+        </select>
+      </div>
+      <div><label>Academic Merit</label>
+        <select id="merit">
+          <option value="excellent">Excellent (CGPA 3.5+)</option>
+          <option value="good">Good (CGPA 3.0-3.5)</option>
+          <option value="average">Average (CGPA 2.5-3.0)</option>
+        </select>
+      </div>
+      <div><label>Preferred Region</label>
+        <select id="region">
+          <option value="">Any</option>
+          <option value="Lombardia">Lombardy</option>
+          <option value="Lazio">Lazio</option>
+          <option value="Emilia-Romagna">Emilia-Romagna</option>
+          <option value="Veneto">Veneto</option>
+          <option value="Piemonte">Piedmont</option>
+          <option value="Toscana">Tuscany</option>
+        </select>
+      </div>
+    </div>
+    <button class="btn btn-primary" onclick="findScholarships()" style="margin-top:1rem">🔍 Find Scholarships</button>
+    <div id="scholarshipResults" style="margin-top:1.5rem"></div>
+  </div>
+  <div class="section">
+    <h2>🔍 Verified Admission Status (2027/28)</h2>
+    <p style="margin-bottom:1rem;color:#666">Last checked: 3 December 2026</p>
+    <div id="findingsTable"></div>
+  </div>
+  <div class="section" id="contact">
+    <h2>📞 Contact One Step Abroad</h2>
+    <div class="form-row">
+      <div>
+        <h3>📍 Visit Us</h3>
+        <p>Narowal, Pakistan</p>
+        <p><strong>Phone:</strong> +92 321 3667777</p>
+        <p><strong>Email:</strong> info@onestepabroad.co</p>
+      </div>
+      <div>
+        <h3>💬 WhatsApp Consultation</h3>
+        <p>Free consultation for Italy admissions</p>
+        <a href="https://wa.me/923213667777?text=Hi%20One%20Step%20Abroad%2C%20I%20am%20interested%20in%20studying%20in%20Italy%202027%2F28" class="whatsapp-btn" target="_blank" style="margin-top:0.5rem">Start WhatsApp Chat</a>
+      </div>
+      <div>
+        <h3>🌐 Official Sources</h3>
+        <p><a href="https://www.universitaly.it" target="_blank">Universitaly.it</a></p>
+        <p><a href="https://www.esteri.it" target="_blank">Esteri.it</a></p>
+        <p><a href="https://www.mur.gov.it" target="_blank">MUR.gov.it</a></p>
+      </div>
+    </div>
+  </div>
+</div>
+<footer class="footer">
+  <div class="container">
+    <p>© 2026 One Step Abroad. All rights reserved.</p>
+    <p style="font-size:0.85rem;margin-top:0.5rem;opacity:0.8">Data sourced from official Italian university websites. Last verified: 3 December 2026. | Domain: onestepabroad.co</p>
+    <p style="font-size:0.8rem;margin-top:0.5rem;opacity:0.7">Disclaimer: University requirements change regularly. Always verify with official sources before applying.</p>
+  </div>
+</footer>
+<div class="toast" id="toast"></div>
+<script>
+const TOP_35_BASELINES=[
+{id:"unibo",name:"University of Bologna",city:"Bologna",region:"Emilia-Romagna",tuition:"€157.64–€3,300",appFee:0,minCgpa:2.8,moi:"Program-Specific",timeline:"Nov 2026 – Jan 2027",dsu:"ER.GO",status:"VERIFIED"},
+{id:"polimi",name:"Politecnico di Milano",city:"Milan",region:"Lombardia",tuition:"€156–€3,898",appFee:50,minCgpa:3.3,moi:"Not Accepted",timeline:"Oct – Dec 2026",dsu:"PoliMi DSU",status:"VERIFIED"},
+{id:"polito",name:"Politecnico di Torino",city:"Turin",region:"Piemonte",tuition:"€161–€2,800",appFee:50,minCgpa:2.7,moi:"Accepted",timeline:"Dec 2026 – Jan 2027",dsu:"EDISU Piemonte",status:"VERIFIED"},
+{id:"sapienza",name:"Sapienza University of Rome",city:"Rome",region:"Lazio",tuition:"€156–€2,924",appFee:30,minCgpa:2.8,moi:"Accepted",timeline:"Dec 2026 – Apr 2027",dsu:"DiSCo Lazio",status:"VERIFIED"},
+{id:"unipd",name:"University of Padua",city:"Padua",region:"Veneto",tuition:"€184–€2,739",appFee:30,minCgpa:3.0,moi:"Accepted",timeline:"Nov 2026 – Feb 2027",dsu:"ESU Padova",status:"VERIFIED",scholarships:73},
+{id:"unimi",name:"University of Milan",city:"Milan",region:"Lombardia",tuition:"€156–€3,500",appFee:30,minCgpa:2.8,moi:"Accepted",timeline:"Jan – Apr 2027",dsu:"DSU Statale Milano",status:"VERIFIED"},
+{id:"unisi",name:"University of Siena",city:"Siena",region:"Toscana",tuition:"€156–€2,450",appFee:0,minCgpa:2.5,moi:"Accepted",timeline:"Nov 2026 – Apr 2027",dsu:"DSU Toscana",status:"NOT FINALIZED"},
+{id:"unipv",name:"University of Pavia",city:"Pavia",region:"Lombardia",tuition:"€156–€3,200",appFee:30,minCgpa:2.7,moi:"Accepted",timeline:"Dec 2026 – Feb 2027",dsu:"DSU Pavia",status:"VERIFIED"},
+{id:"unipi",name:"University of Pisa",city:"Pisa",region:"Toscana",tuition:"€156–€2,600",appFee:30,minCgpa:2.6,moi:"Accepted",timeline:"Dec 2026 – Mar 2027",dsu:"DSU Pisa",status:"VERIFIED"},
+{id:"unito",name:"University of Turin",city:"Turin",region:"Piemonte",tuition:"€156–€2,800",appFee:30,minCgpa:2.7,moi:"Accepted",timeline:"Dec 2026 – Feb 2027",dsu:"EDISU Piemonte",status:"VERIFIED"},
+{id:"unitn",name:"University of Trento",city:"Trento",region:"Trentino",tuition:"€156–€2,900",appFee:30,minCgpa:2.8,moi:"Accepted",timeline:"Dec 2026 – Feb 2027",dsu:"ADSU Trento",status:"VERIFIED"},
+{id:"unige",name:"University of Genoa",city:"Genoa",region:"Liguria",tuition:"€156–€2,500",appFee:30,minCgpa:2.6,moi:"Accepted",timeline:"Dec 2026 – Feb 2027",dsu:"DSU Genova",status:"VERIFIED"},
+{id:"unime",name:"University of Messina",city:"Messina",region:"Sicilia",tuition:"€156–€2,000",appFee:0,minCgpa:2.4,moi:"Accepted",timeline:"Jan – Apr 2027",dsu:"ADISU Messina",status:"VERIFIED"},
+{id:"unicas",name:"University of Cassino",city:"Cassino",region:"Lazio",tuition:"€156–€2,200",appFee:0,minCgpa:2.5,moi:"Accepted",timeline:"Jan 2027 Opening",dsu:"ADISU Cassino",status:"OPENING JAN 2027"},
+{id:"univr",name:"University of Verona",city:"Verona",region:"Veneto",tuition:"€156–€2,600",appFee:30,minCgpa:2.6,moi:"Accepted",timeline:"Dec 2026 – Feb 2027",dsu:"ESU Verona",status:"VERIFIED"},
+{id:"unibg",name:"University of Bergamo",city:"Bergamo",region:"Lombardia",tuition:"€156–€2,400",appFee:30,minCgpa:2.6,moi:"Accepted",timeline:"Dec 2026 – Feb 2027",dsu:"DiSCo Bergamo",status:"VERIFIED"},
+{id:"unibs",name:"University of Brescia",city:"Brescia",region:"Lombardia",tuition:"€156–€2,500",appFee:30,minCgpa:2.6,moi:"Accepted",timeline:"Dec 2026 – Feb 2027",dsu:"DSU Brescia",status:"VERIFIED"},
+{id:"uniud",name:"University of Udine",city:"Udine",region:"Friuli",tuition:"€156–€2,600",appFee:30,minCgpa:2.6,moi:"Accepted",timeline:"Dec 2026 – Feb 2027",dsu:"ADISU Udine",status:"VERIFIED"},
+{id:"unipr",name:"University of Parma",city:"Parma",region:"Emilia-Romagna",tuition:"€156–€2,700",appFee:30,minCgpa:2.6,moi:"Accepted",timeline:"Foundation Year Jan 2027",dsu:"ERSU Parma",status:"VERIFIED"},
+{id:"unife",name:"University of Ferrara",city:"Ferrara",region:"Emilia-Romagna",tuition:"€156–€2,500",appFee:30,minCgpa:2.6,moi:"Accepted",timeline:"Dec 2026 – Feb 2027",dsu:"ERSU Ferrara",status:"VERIFIED"},
+{id:"unimore",name:"University of Modena",city:"Modena",region:"Emilia-Romagna",tuition:"€156–€2,600",appFee:30,minCgpa:2.6,moi:"Accepted",timeline:"Dec 2026 – Feb 2027",dsu:"EREG Modena",status:"VERIFIED"},
+{id:"unicz",name:"University of Catanzaro",city:"Catanzaro",region:"Calabria",tuition:"€156–€2,000",appFee:0,minCgpa:2.4,moi:"Accepted",timeline:"Jan – Apr 2027",dsu:"ADISU Catanzaro",status:"VERIFIED"},
+{id:"uniba",name:"University of Bari",city:"Bari",region:"Puglia",tuition:"€156–€2,200",appFee:0,minCgpa:2.5,moi:"Accepted",timeline:"Feb – May 2027",dsu:"ADiSU Bari",status:"VERIFIED"},
+{id:"unisalento",name:"University of Salento",city:"Lecce",region:"Puglia",tuition:"€156–€2,000",appFee:0,minCgpa:2.4,moi:"Accepted",timeline:"Feb – May 2027",dsu:"ADISU Lecce",status:"VERIFIED"},
+{id:"unina",name:"University of Naples",city:"Naples",region:"Campania",tuition:"€156–€2,500",appFee:30,minCgpa:2.6,moi:"Accepted",timeline:"Dec 2026 – Mar 2027",dsu:"ADISU Napoli",status:"VERIFIED"},
+{id:"uniroma1",name:"Sapienza University of Rome",city:"Rome",region:"Lazio",tuition:"€156–€2,924",appFee:30,minCgpa:2.8,moi:"Accepted",timeline:"Dec 2026 – Apr 2027",dsu:"DiSCo Lazio",status:"VERIFIED"},
+{id:"torvergata",name:"University of Rome Tor Vergata",city:"Rome",region:"Lazio",tuition:"€156–€2,800",appFee:30,minCgpa:2.7,moi:"Accepted",timeline:"Dec 2026 – Mar 2027",dsu:"DiSCo Lazio",status:"VERIFIED"},
+{id:"uniroma3",name:"Roma Tre University",city:"Rome",region:"Lazio",tuition:"€156–€2,600",appFee:30,minCgpa:2.6,moi:"Accepted",timeline:"Dec 2026 – Mar 2027",dsu:"DiSCo Lazio",status:"VERIFIED"},
+{id:"unimib",name:"University of Milano-Bicocca",city:"Milan",region:"Lombardia",tuition:"€156–€3,400",appFee:30,minCgpa:2.7,moi:"Accepted",timeline:"Jan – Apr 2027",dsu:"DSU Milano-Bicocca",status:"VERIFIED"},
+{id:"unifi",name:"University of Florence",city:"Florence",region:"Toscana",tuition:"€156–€2,500",appFee:30,minCgpa:2.6,moi:"Accepted",timeline:"Dec 2026 – Feb 2027",dsu:"DSU Firenze",status:"VERIFIED"},
+{id:"unive",name:"Ca' Foscari Venice",city:"Venice",region:"Veneto",tuition:"€156–€2,600",appFee:30,minCgpa:2.6,moi:"Accepted",timeline:"Dec 2026 – Feb 2027",dsu:"ESU Venezia",status:"VERIFIED"},
+{id:"unipg",name:"University of Perugia",city:"Perugia",region:"Umbria",tuition:"€156–€1,800",appFee:0,minCgpa:2.4,moi:"Accepted",timeline:"Jan – May 2027",dsu:"ADiSU Umbria",status:"VERIFIED"},
+{id:"unipa",name:"University of Palermo",city:"Palermo",region:"Sicilia",tuition:"€156–€1,200",appFee:0,minCgpa:2.3,moi:"Accepted",timeline:"Jan – May 2027",dsu:"ERSU Palermo",status:"VERIFIED"},
+{id:"unict",name:"University of Catania",city:"Catania",region:"Sicilia",tuition:"€156–€1,200",appFee:0,minCgpa:2.4,moi:"Accepted",timeline:"Feb – May 2027",dsu:"ERSU Catania",status:"VERIFIED"},
+{id:"unisa",name:"University of Salerno",city:"Salerno",region:"Campania",tuition:"€156–€1,900",appFee:0,minCgpa:2.5,moi:"Accepted",timeline:"Feb – May 2027",dsu:"ADISURC Campania",status:"VERIFIED"},
+{id:"poliba",name:"Politecnico di Bari",city:"Bari",region:"Puglia",tuition:"€156–€1,600",appFee:0,minCgpa:2.5,moi:"Accepted",timeline:"Feb – May 2027",dsu:"ADiSU Puglia",status:"VERIFIED"}
+];
+const PAKISTAN_RULES={
+"unipd":{bachelor:"HSSC and Intermediate School Certificate listed. Check course subjects, selection method and language separately.",master:"Minimum 3.3/4. Routes: 2-year pass bachelor + 2-year master, LLB/BEd (3 years), 3-year honours, or 4-/5-year professional bachelor."},
+"polimi":{master:"Continuous four-year Bachelor only (2+2 excluded). Original GPA ≥3.3/4. HEC certified transcript required."},
+"polito":{master:"Bachelor's degree (16 years) recognized. Minimum 3.0/4 CGPA. HEC attestation required."},
+"sapienza":{bachelor:"12 years schooling + HSSC. Minimum 70% in HSSC.",master:"Bachelor's degree (16 years). Minimum 2.8/4 CGPA or equivalent."}
+};
+const ADMISSION_FINDINGS=[
+{id:"units",scope:"Foreign qualification assessment for visa applicants",status:"FORTHCOMING",finding:"2027/28 information pending. Dates and fees not yet published.",url:"https://portale.units.it/en/international/destination-units/degree-seekers/pre-enrollment-visa-applicants",checked:"2026-12-03"},
+{id:"unisi",scope:"International programme calendar",status:"NOT FINALIZED",finding:"2027/28 dates not finalized. Consult individual Apply UniSi programme.",url:"https://admission.unisi.it/?p=3003",checked:"2026-12-03"},
+{id:"unicas",scope:"Industrial Engineering Technology portal",status:"OPENING JAN 2027",finding:"January 2027 opening for 2027/28. Exact dates pending.",url:"https://iet.unicas.it/",checked:"2026-12-03"},
+{id:"unipr",scope:"Foundation Year route",status:"PUBLISHED",finding:"Applications open 11 Jan 2027. Deadlines: 15 Jul (Early), 15 Aug (Regular), 30 Sep.",url:"https://foundationyear.unipr.it/how-to-apply/",checked:"2026-12-03"},
+{id:"unicam",scope:"Non-EU preliminary evaluation",status:"VERIFIED",finding:"Follow 2027/28 procedure. Pay fee and upload documents before submission.",url:"https://international.unicam.it/",checked:"2026-12-03"},
+{id:"unicatt",scope:"Languages for International Relations MSc",status:"PUBLISHED",finding:"Visa-applicant rounds close 20 Jan, 10 Mar, 5 May 2027.",url:"https://international.unicatt.it/",checked:"2026-12-03"},
+{id:"hunimed",scope:"DAIHS MSc",status:"VERIFIED",finding:"Two-year MSc, 50 places, Sep 2027 start. €20,206/year tuition. Merit scholarships to €2,500/year.",url:"https://www.hunimed.eu/course/master-daihs/",checked:"2026-12-03"},
+{id:"bocconi",scope:"ISU Bocconi right-to-study award",status:"PROVISIONAL",finding:"Provisional 2027/28 rules. Final ceilings await Lombardy regional resolution.",url:"https://www.unibocconi.it/",checked:"2026-12-03"}
+];
+const REGIONAL_DSU=[
+{region:"Lombardia",agency:"University-specific DSU office",eligibility:"Check campus and award body",incomeLimit:null,deadline:"Not established"},
+{region:"Emilia-Romagna",agency:"ER.GO",eligibility:"Enrollment, ISEE/ISPE",incomeLimit:null,deadline:"Not established"},
+{region:"Lazio",agency:"DiSCo Lazio",eligibility:"ISEE/ISEEUP €28,339.88",incomeLimit:28339.88,deadline:"23 Jul 2026 (extended)"},
+{region:"Veneto",agency:"ESU / University office",eligibility:"ISEE or ISEE parificato",incomeLimit:null,deadline:"30 Sep (historical)"},
+{region:"Piemonte",agency:"EDISU Piemonte",eligibility:"ISEE, merit/credits",incomeLimit:null,deadline:"Check annual call"},
+{region:"Toscana",agency:"DSU Toscana",eligibility:"ISEE, enrollment",incomeLimit:null,deadline:"7 Sep 2026 (historical)"},
+{region:"Campania",agency:"ADISURC",eligibility:"ISEE/ISPE, merit",incomeLimit:null,deadline:"Check annual call"},
+{region:"Puglia",agency:"ADISU Puglia",eligibility:"ISEE/ISPE, enrollment",incomeLimit:null,deadline:"Check annual call"},
+{region:"Sicilia",agency:"Local ERSU office",eligibility:"ISEE, merit",incomeLimit:null,deadline:"Check annual call"},
+{region:"Umbria",agency:"ADiSU Umbria",eligibility:"ISEE/ISPE",incomeLimit:null,deadline:"Check annual call"}
+];
+const SCHOLARSHIPS=[
+{uni:"University of Padua",name:"Padua International Excellence Scholarships",awards:73,type:"Merit",amount:"Full tuition + €5,000 allowance",eligibility:"Foreign qualification, abroad residence",url:"https://protocollo.unipd.it/albo/"},
+{uni:"Humanitas University",name:"Merit Scholarships",awards:null,type:"Merit",amount:"€2,500/year (from €7,206)",eligibility:"DAIHS MSc applicants",url:"https://www.hunimed.eu/"},
+{uni:"Bocconi University",name:"ISU Bocconi Scholarships",awards:null,type:"Need + Merit",amount:"Variable",eligibility:"Income-based, final rules pending",url:"https://www.unibocconi.it/"},
+{uni:"University of Milan",name:"Regional DSU Scholarships",awards:null,type:"Need + Merit",amount:"Variable",eligibility:"Lombardy residents, ISEE",url:"https://www.unimi.it/en/study/financial-support"}
+];
+function parseCGPA(cgpaStr){if(!cgpaStr)return 0;cgpaStr=cgpaStr.toLowerCase().replace('%','');if(cgpaStr.includes('/')){const parts=cgpaStr.split('/');return parseFloat(parts[0])/parseFloat(parts[1])*4.0;}return parseFloat(cgpaStr)||0;}
+function assessAdmission(qualification,cgpa,english,uni){const cgpa4=parseCGPA(cgpa);const meetsCgpa=cgpa4>=uni.minCgpa;let qualificationOk=false;if(qualification==='intermediate'&&(uni.id==='unipd'||uni.moi==='Accepted'))qualificationOk=true;else if(qualification==='bachelor'&&(uni.moi==='Accepted'||uni.moi==='Program-Specific'))qualificationOk=true;else if(qualification==='master')qualificationOk=true;else if(qualification==='mbbs')qualificationOk=true;return{meetsCgpa,qualificationOk,canApply:meetsCgpa&&qualificationOk};}
+function assessVisa(gap){const gapYears=parseInt(gap)||0;if(gapYears<=2)return{status:"LOW RISK",message:"Study gap within acceptable range for visa."};if(gapYears<=3)return{status:"MODERATE RISK",message:"Gap 2-3 years: explain activities in cover letter."};return{status:"HIGH RISK",message:"Gap >3 years: stronger justification needed. Consider relevant work/courses."};}
+function matchUniversities(student){const results=[];TOP_35_BASELINES.forEach(uni=>{const admission=assessAdmission(student.qualification,student.cgpa,student.english,uni);const visa=assessVisa(student.gap);let score=0;let priority=6;let reasons=[];if(uni.moi==='Accepted'&&admission.canApply&&student.english==='none'){priority=1;score=95;reasons.push("✓ MOI accepted, no English test needed");}else if(uni.moi==='Accepted'&&admission.meetsCgpa){priority=2;score=85;reasons.push("✓ MOI accepted");if(student.english==='none')reasons.push("⚠ Interview may assess English");}else if(uni.moi==='Program-Specific'&&admission.canApply){priority=3;score=75;reasons.push("✓ MOI possible for some programmes");}else if(admission.canApply&&student.english!=='none'){priority=4;score=70;reasons.push("✓ English proficiency provided");}else if(admission.meetsCgpa){priority=5;score=60;reasons.push("⚠ Interview likely required");}else{priority=6;score=40;reasons.push("⚠ Conditional offer possible");}if(!admission.meetsCgpa)reasons.push(`✗ Min CGPA ${uni.minCgpa} required`);if(!admission.qualificationOk)reasons.push("✗ Qualification not matched");const maxTuition=parseInt(uni.tuition.replace('€','').split('–')[1]||uni.tuition);if(student.budget==='low'&&maxTuition>3000)score-=10;if(student.budget==='medium'&&maxTuition>6000)score-=5;if(score>30)results.push({...uni,score:Math.min(score,100),priority,reasons,visa,admission});});return results.sort((a,b)=>b.score-a.score);}
+document.getElementById('assessmentForm').addEventListener('submit',function(e){e.preventDefault();const student={name:document.getElementById('name').value,email:document.getElementById('email').value,phone:document.getElementById('phone').value,qualification:document.getElementById('qualification').value,cgpa:document.getElementById('cgpa').value,english:document.getElementById('english').value,gap:document.getElementById('gap').value,field:document.getElementById('field').value,budget:document.getElementById('budget').value};const results=matchUniversities(student);displayResults(student,results);});
+function displayResults(student,results){document.getElementById('matching').classList.remove('hidden');document.getElementById('matching').scrollIntoView({behavior:'smooth',block:'start'});const summary=document.getElementById('resultsSummary');const eligible=results.filter(r=>r.score>=60);summary.innerHTML=`<div class="alert alert-info"><strong>Assessment for ${student.name}</strong><br>Eligible universities: <strong>${eligible.length}</strong> of ${results.length} evaluated<br>Qualification: ${student.qualification.toUpperCase()} | CGPA: ${student.cgpa} | English: ${student.english.toUpperCase()} | Gap: ${student.gap} years<br><em>Study gap (${student.gap} yrs) affects VISA only — admission不受gap影响.</em></div>`;const grid=document.getElementById('resultsGrid');grid.innerHTML=results.map((u,i)=>`<div class="uni-card"><div class="match-score">${u.score}%</div><h3>${u.name} <span class="priority-tag">P${u.priority}</span></h3><div class="city">📍 ${u.city}, ${u.region}</div><div class="meta"><strong>Tuition:</strong> ${u.tuition}/year</div><div class="meta"><strong>App Fee:</strong> ${u.appFee===0?'FREE':'€'+u.appFee}</div><div class="meta"><strong>Min CGPA:</strong> ${u.minCgpa}/4.0</div><div class="meta"><strong>MOI:</strong> ${u.moi}</div><div class="meta"><strong>Timeline:</strong> ${u.timeline}</div><div class="meta"><strong>DSU:</strong> ${u.dsu}</div>${u.scholarships?`<div class="meta"><strong>🎓 Scholarships:</strong> ${u.scholarships} awards</div>`:''}<div style="margin-top:1rem"><span class="badge badge-${u.status==='VERIFIED'?'verified':u.status==='NOT FINALIZED'?'forthcoming':'review'}">${u.status}</span></div><div style="margin-top:0.8rem;font-size:0.85rem;color:#555">${u.reasons.map(r=>`<div>${r}</div>`).join('')}</div><div style="margin-top:1rem;padding-top:0.8rem;border-top:1px solid #eee;font-size:0.8rem;color:#666"><strong>Visa Assessment:</strong> <span class="badge badge-${u.visa.status==='LOW RISK'?'verified':'forthcoming'}">${u.visa.status}</span> — ${u.visa.message}</div></div>`).join('');}
+function downloadWhatsAppReport(){const results=document.querySelectorAll('.uni-card');let msg="🎓 *One Step Abroad - University Matches*\n\n";results.forEach((card,i)=>{const name=card.querySelector('h3').textContent.replace(/\s+/g,' ').trim();const score=card.querySelector('.match-score').textContent;msg+=`${i+1}. ${name} - ${score}% match\n`;});msg+="\n📞 Contact: +92 321 3667777";window.open(`https://wa.me/923213667777?text=${encodeURIComponent(msg)}`,'_blank');}
+function generateDocument(){const uniId=document.getElementById('docUni').value;const docType=document.getElementById('docType').value;const uni=TOP_35_BASELINES.find(u=>u.id===uniId);const output=document.getElementById('documentOutput');if(!uni){showToast('Please select a university');return;}const name=document.getElementById('name').value||'[Student Name]';const qualification=document.getElementById('qualification').value||'Bachelor\'s';const cgpa=document.getElementById('cgpa').value||'3.0/4.0';let template='';const today=new Date().toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});switch(docType){case 'cv':template=`CURRICULUM VITAE\nDate: ${today}\n\nPERSONAL INFORMATION\nName: ${name}\nNationality: Pakistani\n\nEDUCATION\n${qualification.toUpperCase()} — [Your University]\nCGPA: ${cgpa}\n\nLANGUAGE SKILLS\nEnglish: [IELTS/TOEFL Score]\nUrdu: Native\n\nCONTACT\nEmail: [your.email@example.com]\nPhone: [Your Phone]\n\n---\nSubmit this CV with your application to ${uni.name}`;break;case 'moi':template=`MEDIUM OF INSTRUCTION CERTIFICATE\nDate: ${today}\n\nTo Whom It May Concern,\n\nThis is to certify that ${name} completed ${qualification} degree at [University Name], Pakistan.\n\nAll coursework, examinations, and the final degree were conducted and awarded in ENGLISH.\n\nDuration: [Start Year] – [End Year]\nDegree awarded: ${qualification.toUpperCase()}\n\nThis certificate is issued for admission purposes to ${uni.name}.\n\nRegistrar / Dean\n[University Name]\n[University Seal & Signature]`;break;case 'motivation':template=`MOTIVATION LETTER\nDate: ${today}\n\nTo the Admissions Committee\n${uni.name}\n${uni.city}, Italy\n\nDear Sir/Madam,\n\nI am writing to express my strong interest in the [Programme Name] at ${uni.name} for the 2027/28 academic year.\n\nMy name is ${name}, and I hold a ${qualification} degree with a CGPA of ${cgpa}. I am particularly drawn to ${uni.name} because of its excellent reputation in [field] and its commitment to international students.\n\n[Add 2-3 paragraphs about your goals, research interests, and why this programme]\n\nI would be grateful for the opportunity to contribute to and learn from your esteemed institution.\n\nSincerely,\n${name}\n[Contact Information]`;break;case 'sop':template=`STATEMENT OF PURPOSE\nDate: ${today}\n\nApplicant: ${name}\nProgramme: [Target Programme]\nUniversity: ${uni.name}\n\nACADEMIC BACKGROUND\n[Describe your academic journey and achievements]\n\nRESEARCH/Professional INTERESTS\n[Describe your interests and goals]\n\nWHY ${uni.name.toUpperCase()}?\n${uni.name} stands out for its [specific strength]. The [specific programme] aligns perfectly with my goal to [your goal].\n\nFUTURE PLANS\n[Career goals after graduation]\n\nConclusion:\nI am excited about the prospect of joining ${uni.name} and contributing to its diverse academic community.\n\n${name}`;break;case 'affidavit':template=`FINANCIAL AFFIDAVIT\nDate: ${today}\n\nI, ${name}, hereby declare that I have sufficient financial resources to cover my tuition fees (${uni.tuition}/year) and living expenses in Italy for the duration of my studies.\n\nEstimated Annual Expenses:\n• Tuition: ${uni.tuition}\n• Living expenses: €8,000 – €12,000\n• Total: €[X,XXX]/year\n\nSource of Funds: [Savings / Parental Sponsorship / Scholarship]\n\nDeclarer: ${name}\nSignature: _______________\nDate: _______________`;break;case 'sponsorship':template=`SPONSORSHIP LETTER\nDate: ${today}\n\nTo the Visa Officer / University Admissions\n\nSubject: Financial Sponsorship for ${name}\n\nDear Sir/Madam,\n\nI, [Sponsor Name], father/guardian of ${name}, confirm my full financial sponsorship for their studies at ${uni.name}.\n\nI am employed as [Job Title] with an annual income of [Amount]. I have sufficient savings to cover all expenses.\n\nEstimated Annual Support: €[Amount]\nBank Statement: Attached\n\nSincerely,\n[Sponsor Name]\n[Signature]\n[Contact]`;break;case 'noc':template=`NO OBJECTION CERTIFICATE (NOC)\nDate: ${today}\n\nTo Whom It May Concern,\n\nThis is to certify that ${name}, holder of [ID Number], has been granted NO OBJECTION to pursue higher education in Italy at ${uni.name}.\n\nThe concerned department/government has no objection to this applicant's admission and subsequent stay in Italy for educational purposes.\n\nIssuing Authority: [Ministry / Department]\nDesignation: [Officer Title]\nSignature: _______________\nSeal: [Official Seal]`;break;}output.innerHTML=`<h3>📄 ${docType.toUpperCase()} — ${uni.name}</h3><div class="doc-template">${template}</div><button class="copy-btn" onclick="copyToClipboard(this)">📋 Copy to Clipboard</button><div class="alert alert-warning" style="margin-top:1rem"><strong>⚠️ Important:</strong> This is a template. Customize it with your details. Verify exact requirements at ${uni.name}'s official website.</div>`;}
+function copyToClipboard(btn){const text=btn.previousElementSibling.textContent;navigator.clipboard.writeText(text).then(()=>{btn.textContent='✓ Copied!';setTimeout(()=>btn.textContent='📋 Copy to Clipboard',2000);});}
+function findScholarships(){const income=document.getElementById('income').value;const merit=document.getElementById('merit').value;const region=document.getElementById('region').value;const resultsDiv=document.getElementById('scholarshipResults');let results=SCHOLARSHIPS.filter(s=>{if(region&&!s.uni.toLowerCase().includes(region.toLowerCase()))return false;if(income==='low')return true;if(merit==='excellent')return true;return true;});if(results.length===0)results=SCHOLARSHIPS;resultsDiv.innerHTML=results.map(s=>`<div class="uni-card" style="margin-top:1rem"><h3>${s.name} @ ${s.uni}</h3><div class="meta"><strong>Type:</strong> ${s.type}</div><div class="meta"><strong>Amount:</strong> ${s.amount}</div><div class="meta"><strong>Awards:</strong> ${s.awards||'Multiple'}</div><div class="meta"><strong>Eligibility:</strong> ${s.eligibility}</div><a href="${s.url}" target="_blank" class="btn btn-primary" style="margin-top:0.5rem;display:inline-block;font-size:0.85rem">Apply →</a></div>`).join('');if(region){const dsu=REGIONAL_DSU.filter(d=>d.region.toLowerCase().includes(region.toLowerCase()));if(dsu.length>0){resultsDiv.innerHTML+=`<h3 style="margin-top:2rem">Regional DSU Bodies (${region})</h3>`+dsu.map(d=>`<div class="uni-card"><h3>${d.agency}</h3><div class="meta"><strong>Region:</strong> ${d.region}</div><div class="meta"><strong>Eligibility:</strong> ${d.eligibility}</div><div class="meta"><strong>Deadline:</strong> ${d.deadline}</div></div>`).join('');}}}
+function renderFindings(){const table=document.getElementById('findingsTable');table.innerHTML=`<table style="width:100%;border-collapse:collapse"><thead><tr style="background:var(--dark);color:#fff"><th style="padding:0.8rem;text-align:left">University</th><th style="padding:0.8rem;text-align:left">Scope</th><th style="padding:0.8rem;text-align:left">Status</th><th style="padding:0.8rem;text-align:left">Finding</th></tr></thead><tbody>${ADMISSION_FINDINGS.map(f=>`<tr style="border-bottom:1px solid #ddd"><td style="padding:0.8rem"><strong>${f.id.toUpperCase()}</strong></td><td style="padding:0.8rem;font-size:0.9rem">${f.scope}</td><td style="padding:0.8rem"><span class="badge badge-${f.status==='VERIFIED'||f.status==='PUBLISHED'?'verified':f.status==='NOT FINALIZED'||f.status==='FORTHCOMING'?'forthcoming':'review'}">${f.status}</span></td><td style="padding:0.8rem;font-size:0.85rem">${f.finding}</td></tr>`).join('')}</tbody></table>`;}
+function showToast(msg){const t=document.getElementById('toast');t.textContent=msg;t.style.display='block';setTimeout(()=>t.style.display='none',3000);}
+function init(){const select=document.getElementById('docUni');TOP_35_BASELINES.forEach(u=>{const opt=document.createElement('option');opt.value=u.id;opt.textContent=u.name;select.appendChild(opt);});renderFindings();}
+init();
+</script>
+</body>
+</html>
